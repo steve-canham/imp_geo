@@ -45,7 +45,7 @@ impl CountryVecs{
         let sql = r#"INSERT INTO geo.countries (id, rank, iso_code, country_name, continent, tld, languages, capital) 
             SELECT * FROM UNNEST($1::int[], $2::int[], $3::text[], $4::text[], $5::text[], $6::text[], $7::text[], $8::text[]);"#;
 
-        sqlx::query(&sql)
+        sqlx::query(sql)
         .bind(&self.ids).bind(&self.ranks).bind(&self.iso_codes).bind(&self.country_names)
         .bind(&self.continents).bind(&self.tlds).bind(&self.languages).bind(&self.capitals)
         .execute(pool).await

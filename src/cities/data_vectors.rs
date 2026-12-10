@@ -47,7 +47,7 @@ impl CityVecs{
             SELECT * FROM UNNEST($1::int[], $2::text[], $3::text[], $4::text[], $5::text[], 
                     $6::float[], $7::float[], $8::int[]);"#;
 
-        sqlx::query(&sql)
+        sqlx::query(sql)
         .bind(&self.ids).bind(&self.names).bind(&self.disamb_types).bind(&self.disamb_codes)
         .bind(&self.country_codes).bind(&self.lats).bind(&self.lngs).bind(&self.pops)
         .execute(pool).await

@@ -53,14 +53,15 @@ pub async fn import_admins_data(data_folder: &PathBuf, source_file_name: &str, p
             i +=1;    
 
          }
-
-         let mut table_name = "adm2s";
+     
          if source_file_name.to_string().starts_with("admin1") {
-            table_name = "adm1s";
+             dv.store_adm1s_data(&pool).await?;
+             info!("{} records processed from {} to geo.adm1s", i, source_file_name);
          }
-              
-         dv.store_data(&pool, table_name).await?;
-         info!("{} records processed from {} to geo.{}", i, source_file_name, table_name);
-                 
+         else {
+             dv.store_adm2s_data(&pool).await?;
+             info!("{} records processed from {} to geo.adm2s", i, source_file_name);
+         }
+ 
          Ok(())
 }

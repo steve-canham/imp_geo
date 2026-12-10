@@ -25,13 +25,23 @@ impl AdminVecs{
         self.names.push(r.name.clone());
     }
 
+    pub async fn store_adm1s_data(&self, pool : &Pool<Postgres>) -> Result<PgQueryResult, AppError> {
 
-    pub async fn store_data(&self, pool : &Pool<Postgres>, table_name: &str) -> Result<PgQueryResult, AppError> {
-
-        let sql = r#"INSERT INTO geo."#.to_string() + table_name + r#"(id, code, name) 
+        let sql = r#"INSERT INTO geo.adm1s(id, code, name) 
             SELECT * FROM UNNEST($1::int[], $2::text[], $3::text[]);"#;
 
-        sqlx::query(&sql)
+        sqlx::query(sql)
+        .bind(&self.ids).bind(&self.codes).bind(&self.names)
+        .execute(pool).await
+        .map_err(|e| AppError::SqlxError(e, sql.to_string()))
+    }
+
+    pub async fn store_adm2s_data(&self, pool : &Pool<Postgres>) -> Result<PgQueryResult, AppError> {
+
+        let sql = r#"INSERT INTO geo.adm2s(id, code, name) 
+            SELECT * FROM UNNEST($1::int[], $2::text[], $3::text[]);"#;
+
+        sqlx::query(sql)
         .bind(&self.ids).bind(&self.codes).bind(&self.names)
         .execute(pool).await
         .map_err(|e| AppError::SqlxError(e, sql.to_string()))

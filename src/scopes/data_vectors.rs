@@ -33,7 +33,7 @@ impl ScopeVecs{
         let sql = r#"INSERT INTO src.regions (id, feature_code, name, members) 
             SELECT * FROM UNNEST($1::int[], $2::text[], $3::text[], $4::text[]);"#;
 
-        sqlx::query(&sql)
+        sqlx::query(sql)
         .bind(&self.ids).bind(&self.feature_codes).bind(&self.names).bind(&self.members)
         .execute(pool).await
         .map_err(|e| AppError::SqlxError(e, sql.to_string()))

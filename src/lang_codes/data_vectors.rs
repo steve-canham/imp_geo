@@ -34,9 +34,10 @@ impl LangCodeVecs{
         let sql = r#"INSERT INTO geo.lang_codes (c3, c2, c1, name) 
             SELECT * FROM UNNEST($1::text[], $2::text[], $3::text[], $4::text[]);"#;
 
-        sqlx::query(&sql)
+        sqlx::query(sql)
         .bind(&self.c3s).bind(&self.c2s).bind(&self.c1s).bind(&self.names)
         .execute(pool).await
         .map_err(|e| AppError::SqlxError(e, sql.to_string()))
     }
+
 }
